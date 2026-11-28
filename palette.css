@@ -1,0 +1,28 @@
+/* Палитры. Выбор: palette в config.js. Цвета остальных файлов берутся отсюда */
+:root{--deep-rgb:7,10,32;--midnight:#0B1030;--midnight-deep:#070A20;--night-hi:#1B2468;--paper:#FFF7EA;--paper-hi:#FFFBF2;--paper-lo:#F3E6C9;--ink:#1B1740;--foil:#F0D6A0;--foil-shadow:#D9B26F;--foil-light:#FFF6DA;--foil-dark:#B98A45;--cranberry:#C8324B;--cranberry-dark:#8F1E31;--cranberry-hi:#DA4961;--cranberry-lo:#AD2940;--cranberry-deep:#6E1425;--mist:#B8B3D9;--mid-rgb:11,16,48;--foil-rgb:240,214,160;--foil-sh-rgb:217,178,111;--cran-rgb:200,50,75;--ink-rgb:27,23,64;--paper-rgb:255,247,234}
+[data-palette="silver"]{--deep-rgb:6,13,24;--midnight:#0D1B2E;--midnight-deep:#060D18;--night-hi:#1F3A5C;--paper:#F7F9FC;--paper-hi:#FFFFFF;--paper-lo:#E6ECF4;--ink:#14213A;--foil:#DDE5EF;--foil-shadow:#9FB0C6;--foil-light:#FFFFFF;--foil-dark:#6F849F;--cranberry:#C2395A;--cranberry-dark:#8A2340;--cranberry-hi:#D8506E;--cranberry-lo:#A32D4B;--cranberry-deep:#5E1428;--mist:#A9BBD3;--mid-rgb:13,27,46;--foil-rgb:221,229,239;--foil-sh-rgb:159,176,198;--cran-rgb:194,57,90;--ink-rgb:20,33,58;--paper-rgb:247,249,252}
+[data-palette="wine"]{--deep-rgb:20,5,12;--midnight:#2A0D1B;--midnight-deep:#14050C;--night-hi:#561C36;--paper:#FBF0E4;--paper-hi:#FFF8EE;--paper-lo:#F0DFC8;--ink:#2A0D1B;--foil:#F0D6A0;--foil-shadow:#D9B26F;--foil-light:#FFF6DA;--foil-dark:#B98A45;--cranberry:#E0556E;--cranberry-dark:#9B2B44;--cranberry-hi:#EB6F86;--cranberry-lo:#BC3F58;--cranberry-deep:#6E1D31;--mist:#D4B8C4;--mid-rgb:42,13,27;--foil-rgb:240,214,160;--foil-sh-rgb:217,178,111;--cran-rgb:224,85,110;--ink-rgb:42,13,27;--paper-rgb:251,240,228}
+[fill="#0B1030" i]{fill:var(--midnight)}[stroke="#0B1030" i]{stroke:var(--midnight)}[stop-color="#0B1030" i]{stop-color:var(--midnight)}
+[fill="#0A1033" i]{fill:var(--midnight-deep)}[stroke="#0A1033" i]{stroke:var(--midnight-deep)}[stop-color="#0A1033" i]{stop-color:var(--midnight-deep)}
+[fill="#27349A" i]{fill:var(--night-hi)}[stroke="#27349A" i]{stroke:var(--night-hi)}[stop-color="#27349A" i]{stop-color:var(--night-hi)}
+[fill="#141C63" i]{fill:var(--night-hi)}[stroke="#141C63" i]{stroke:var(--night-hi)}[stop-color="#141C63" i]{stop-color:var(--night-hi)}
+[fill="#4A58C2" i]{fill:var(--night-hi)}[stroke="#4A58C2" i]{stroke:var(--night-hi)}[stop-color="#4A58C2" i]{stop-color:var(--night-hi)}
+[fill="#F0D6A0" i]{fill:var(--foil)}[stroke="#F0D6A0" i]{stroke:var(--foil)}[stop-color="#F0D6A0" i]{stop-color:var(--foil)}
+[fill="#D9B26F" i]{fill:var(--foil-shadow)}[stroke="#D9B26F" i]{stroke:var(--foil-shadow)}[stop-color="#D9B26F" i]{stop-color:var(--foil-shadow)}
+[fill="#E5BC6E" i]{fill:var(--foil-shadow)}[stroke="#E5BC6E" i]{stroke:var(--foil-shadow)}[stop-color="#E5BC6E" i]{stop-color:var(--foil-shadow)}
+[fill="#E0B968" i]{fill:var(--foil-shadow)}[stroke="#E0B968" i]{stroke:var(--foil-shadow)}[stop-color="#E0B968" i]{stop-color:var(--foil-shadow)}
+[fill="#FFF6DA" i]{fill:var(--foil-light)}[stroke="#FFF6DA" i]{stroke:var(--foil-light)}[stop-color="#FFF6DA" i]{stop-color:var(--foil-light)}
+[fill="#FFF3D1" i]{fill:var(--foil-light)}[stroke="#FFF3D1" i]{stroke:var(--foil-light)}[stop-color="#FFF3D1" i]{stop-color:var(--foil-light)}
+[fill="#FFE7B0" i]{fill:var(--foil-light)}[stroke="#FFE7B0" i]{stroke:var(--foil-light)}[stop-color="#FFE7B0" i]{stop-color:var(--foil-light)}
+[fill="#B98A45" i]{fill:var(--foil-dark)}[stroke="#B98A45" i]{stroke:var(--foil-dark)}[stop-color="#B98A45" i]{stop-color:var(--foil-dark)}
+[fill="#9C7330" i]{fill:var(--foil-dark)}[stroke="#9C7330" i]{stroke:var(--foil-dark)}[stop-color="#9C7330" i]{stop-color:var(--foil-dark)}
+[fill="#C8324B" i]{fill:var(--cranberry)}[stroke="#C8324B" i]{stroke:var(--cranberry)}[stop-color="#C8324B" i]{stop-color:var(--cranberry)}
+[fill="#8F1E31" i]{fill:var(--cranberry-dark)}[stroke="#8F1E31" i]{stroke:var(--cranberry-dark)}[stop-color="#8F1E31" i]{stop-color:var(--cranberry-dark)}
+[fill="#D4405A" i]{fill:var(--cranberry-hi)}[stroke="#D4405A" i]{stroke:var(--cranberry-hi)}[stop-color="#D4405A" i]{stop-color:var(--cranberry-hi)}
+[fill="#F26B82" i]{fill:var(--cranberry-hi)}[stroke="#F26B82" i]{stroke:var(--cranberry-hi)}[stop-color="#F26B82" i]{stop-color:var(--cranberry-hi)}
+[fill="#B02A42" i]{fill:var(--cranberry-lo)}[stroke="#B02A42" i]{stroke:var(--cranberry-lo)}[stop-color="#B02A42" i]{stop-color:var(--cranberry-lo)}
+[fill="#FFF7EA" i]{fill:var(--paper)}[stroke="#FFF7EA" i]{stroke:var(--paper)}[stop-color="#FFF7EA" i]{stop-color:var(--paper)}
+[fill="#1B1740" i]{fill:var(--ink)}[stroke="#1B1740" i]{stroke:var(--ink)}[stop-color="#1B1740" i]{stop-color:var(--ink)}
+.page[data-off]{display:none!important}
+html[data-palette] body{background:radial-gradient(120% 90% at 50% 0%,var(--night-hi) 0%,var(--midnight) 55%,var(--midnight-deep) 100%)}
+:root{--foil-grad:linear-gradient(115deg,var(--foil-dark) 0%,var(--foil) 28%,var(--foil-light) 46%,var(--foil-shadow) 62%,var(--foil) 80%,var(--foil-dark) 100%)}
