@@ -1,0 +1,70 @@
+/* ПОЛНОЧНЫЙ ВЫПУСК: печатный номер. Подключается ПОСЛЕ palette.css.
+   Идея: это напечатанный журнал, а не светящаяся открытка. Фольга одна на весь номер: обложка и финал.
+   Только оформление. Логика, рубрики, id и классы не тронуты. Цвета берутся из палитры, работает во всех трёх. */
+
+/* 0. Шрифт с настоящей кириллицей и курсивом вместо Prata с искусственным наклоном */
+html:root { --font-serif: "Alegreya", "Prata", Georgia, serif; }
+
+/* 1. Фольга редкая: заголовки рубрик набраны сплошным цветом, без градиента и мерцания */
+html .section-title,
+html .section-title.foil-text {
+  background: none; -webkit-text-fill-color: currentColor; animation: none;
+  font-style: normal; font-weight: 500; line-height: 1.08; letter-spacing: -.005em; text-wrap: balance; text-shadow: none;
+}
+html .page-night .section-title { color: var(--foil-light); }
+html .page-paper .section-title { color: var(--ink); }
+html .section-subtitle { max-width: 34ch; line-height: 1.6; text-wrap: pretty; }
+html .page-paper .section-subtitle { color: rgba(var(--ink-rgb), .72); }
+
+/* 2. Колонтитул как в настоящем журнале: название рубрики не дублирует заголовок, остаётся только номер страницы */
+html .page[data-module] .running-header span:first-child { visibility: hidden; }
+html .running-header { font-family: var(--font-sans); font-style: normal; font-size: 13px; opacity: .7; }
+
+/* 3. Кнопки: плоские и уверенные вместо глянцевых */
+html .primary-cranberry-btn {
+  background: var(--cranberry); border-radius: 10px;
+  box-shadow: 0 12px 24px -14px rgba(var(--cran-rgb), .85);
+  transition: background-color .25s, transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+html .primary-cranberry-btn:hover { background: var(--cranberry-hi); }
+html .primary-cranberry-btn:active { transform: translateY(1px); }
+html .secondary-gold-btn {
+  background: transparent; color: var(--foil); border: 1px solid rgba(var(--foil-rgb), .55); border-radius: 10px;
+  transition: background-color .25s, border-color .25s;
+}
+html .secondary-gold-btn:hover { background: rgba(var(--foil-rgb), .12); border-color: var(--foil); }
+html .page-paper .secondary-gold-btn { color: var(--ink); border-color: rgba(var(--ink-rgb), .4); }
+html .page-paper .secondary-gold-btn:hover { background: rgba(var(--ink-rgb), .07); border-color: var(--ink); }
+html .icon-btn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(var(--mid-rgb), .92); border-color: rgba(var(--foil-rgb), .3); }
+html #order-fab {
+  min-height: 38px; padding: 0 14px; font-size: 15px; color: var(--foil); background: rgba(var(--mid-rgb), .92);
+  border: 1px solid rgba(var(--foil-rgb), .45); border-radius: 999px; box-shadow: none;
+}
+html #order-fab:hover { border-color: var(--foil); background: rgba(var(--cran-rgb), .4); }
+
+/* 4. Тише фон: блёстки, снег, украшения и проводник уходят на второй план */
+html #glitter { opacity: .32; }
+html #snow-canvas { opacity: .5; }
+html .garland-glow span { animation-duration: 8s; }
+html .decor-icon { opacity: .4; }
+html #guide { scale: .72; transform-origin: 100% 100%; }
+
+/* 5. Новогодний стол: подписи читаются на любом фоне */
+html .tbl-item span {
+  display: inline-block; padding: 2px 9px; font-size: 13px; line-height: 1.25; border-radius: 999px;
+  background: rgba(var(--deep-rgb), .6); color: var(--foil-light); text-shadow: none;
+}
+html .tbl-item { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s; }
+html .tbl-item:active { transform: scale(.95); }
+html .tbl-card { text-wrap: pretty; }
+
+/* 6. Мелочи браузера оформлены под палитру: выделение, фокус, полоса прокрутки, цифры */
+html { accent-color: var(--cranberry); scrollbar-color: rgba(var(--foil-rgb), .4) transparent; }
+html ::selection { background: rgba(var(--cran-rgb), .4); color: inherit; }
+html body { font-variant-numeric: lining-nums tabular-nums; }
+html :where(button, a, [role="button"], input, textarea):focus-visible { outline: 2px solid var(--foil); outline-offset: 3px; }
+
+/* 7. «Меньше движения»: декор не рисуется совсем */
+@media (prefers-reduced-motion: reduce) {
+  html #glitter, html #guide, html .garland-glow, html #snow-canvas { display: none !important; }
+}
