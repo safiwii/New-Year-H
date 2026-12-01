@@ -159,6 +159,7 @@ class MidnightSoundEngine {
 }
 
 const soundFX = new MidnightSoundEngine();
+window.soundFX = soundFX; // доступ для остальных файлов (звуки рубрик, плеер, ёлка)
 
 // Настоящие звуки из config.js: если файл не указан или не загрузился, играет встроенный синтез.
 (() => {
