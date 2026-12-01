@@ -1,7 +1,7 @@
 const ISSUE_CONFIG = {
   // Основные данные
   magazineTitle: "Полночный выпуск",
-  issueSubtitle: "Специальный новогодний номер · 31 декабря",
+  issueSubtitle: "Специальный новогодний номер, 31 декабря",
   heroName: "Алина",
   heroNameDative: "Алины", // имя в дательном падеже: «Для Алины», «Для Марии», «Для Ольги»
   heroMonogram: "А",
@@ -76,7 +76,7 @@ const ISSUE_CONFIG = {
   frostIntro: true, // заиндевевшее окно на входе
 
   // Оформление: "cozy" (уютное, со снеговиком-проводником) или "elegant" (строгий глянец без персонажей)
-  decor: "cozy",
+  decor: "elegant",
   guide: { name: "Снежок" /* , phrases: { welcome: "Привет, Алина!", toc: "...", stars: ["Ура!"], all: "..." } */ },
 
   // Палитра: "midnight" (синяя ночь), "silver" (снег и серебро), "wine" (бордо и золото)
