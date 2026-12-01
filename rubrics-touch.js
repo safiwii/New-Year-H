@@ -16,7 +16,7 @@
   function wipe(cv, o) {
     const x = cv.getContext("2d"), w = cv.width, h = cv.height, cell = o.cell || 18, r = o.r || 26;
     const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), seen = new Uint8Array(cols * rows);
-    let n = 0, down = false, last = null, done = false;
+    let n = 0, down = false, last = null, done = false, lastS = 0;
     const mark = (px, py) => {
       const rr = Math.ceil(r / cell), cx = Math.floor(px / cell), cy = Math.floor(py / cell);
       for (let j = -rr; j <= rr; j++) for (let i = -rr; i <= rr; i++) {
@@ -31,7 +31,9 @@
       x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
       const k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (r / 2)));
       for (let i = 0; i <= k; i++) mark(a[0] + ((b[0] - a[0]) * i) / k, a[1] + ((b[1] - a[1]) * i) / k);
-      if (!done && n / (cols * rows) >= (o.need || .5)) { done = true; cv.classList.add("wiped"); o.onDone && o.onDone(); }
+      const pr = n / (cols * rows); o.onProgress && o.onProgress(pr);
+      const now = performance.now(); if (now - lastS > 90) { lastS = now; window.soundFX && soundFX.sfx(o.sfx || "scratch"); }
+      if (!done && pr >= (o.need || .5)) { done = true; cv.classList.add("wiped"); window.soundFX && soundFX.sfx("reveal"); o.onDone && o.onDone(); }
     };
     cv.addEventListener("pointerdown", (e) => { down = true; cv.setPointerCapture(e.pointerId); last = pt(e); seg(last, last); o.onStart && o.onStart(); });
     cv.addEventListener("pointermove", (e) => { if (!down) return; const p = pt(e); seg(last, p); last = p; });
@@ -66,7 +68,8 @@
         x.fillStyle = V("foil"); x.font = `italic 26px ${F}`; x.textAlign = "center"; x.fillText("Сотри пальцем", cv.width / 2, cv.height / 2);
       };
       paint(); im.onload = paint; im.src = src(p);
-      wipe(cv, { r: 28, cell: 18, need: .5, onDone: () => {
+      let bar = $("erase-bar"); if (!bar) { stage.insertAdjacentHTML("afterend", '<div class="erase-progress"><i id="erase-bar"></i></div>'); bar = $("erase-bar"); } bar.style.width = "0%";
+      wipe(cv, { r: 28, cell: 18, need: .8, sfx: "wipe", onProgress: (p) => { bar.style.width = Math.min(100, (p / .8) * 100) + "%"; }, onDone: () => {
         $("erase-caption").textContent = cap(p);
         if (i < raw.length - 1) next.hidden = false; else window.earnStar("erase");
       } });
@@ -89,54 +92,27 @@
       g.addColorStop(0, V("foil-dark")); g.addColorStop(.35, V("foil")); g.addColorStop(.5, V("foil-light")); g.addColorStop(.7, V("foil-shadow")); g.addColorStop(1, V("foil-dark"));
       x.fillStyle = g; x.fillRect(0, 0, cv.width, cv.height);
       for (let k = 0; k < 420; k++) { x.fillStyle = `rgba(255,255,255,${Math.random() * .35})`; x.fillRect(Math.random() * cv.width, Math.random() * cv.height, 2, 2); }
+      x.strokeStyle = `rgba(${V("mid-rgb")},.13)`; x.lineWidth = 1;
+      for (let k = -cv.height; k < cv.width + cv.height; k += 14) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k + cv.height, cv.height); x.moveTo(k, cv.height); x.lineTo(k + cv.height, 0); x.stroke(); }
+      x.fillStyle = `rgba(${V("mid-rgb")},.24)`; [.13, .87].forEach((fx) => { x.save(); x.translate(cv.width * fx, cv.height / 2); for (let a = 0; a < 6; a++) { x.rotate(Math.PI / 3); x.fillRect(-1.2, -17, 2.4, 34); x.fillRect(-7, -10, 14, 2); } x.restore(); });
       x.strokeStyle = `rgba(${V("mid-rgb")},.35)`; x.strokeRect(8, 8, cv.width - 16, cv.height - 16);
       x.fillStyle = `rgba(${V("mid-rgb")},.7)`; x.font = `italic 28px ${F}`; x.textAlign = "center"; x.fillText("Сотри", cv.width / 2, cv.height / 2 + 9);
-      wipe(cv, { r: 20, cell: 14, need: .45, onDone: () => { if (!--left) window.earnStar("scratch"); } });
+      wipe(cv, { r: 20, cell: 14, need: .7, sfx: "scratch", onDone: () => { if (!--left) window.earnStar("scratch"); } });
     });
   });
 
-  // 3. Колесо фортуны
-  const wp = pageOf("wheel");
-  if (wp && c.wheel && c.wheel.prizes) {
-    const prizes = c.wheel.prizes, n = prizes.length, seg = 360 / n, cv = $("wheel-canvas"), x = cv.getContext("2d"), S = 600, KEY = "midnight_wheel";
-    x.translate(S / 2, S / 2);
-    prizes.forEach((p, i) => {
-      const a0 = ((-90 + i * seg) * Math.PI) / 180, a1 = a0 + (seg * Math.PI) / 180;
-      x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 292, a0, a1); x.closePath();
-      x.fillStyle = i % 2 ? V("midnight") : V("night-hi"); x.fill(); x.strokeStyle = V("foil-shadow"); x.lineWidth = 3; x.stroke();
-      x.save(); x.rotate(a0 + (a1 - a0) / 2); x.textAlign = "right"; x.fillStyle = V("foil");
-      let t = p, fs = 26; x.font = `italic ${fs}px ${F}`;
-      while (x.measureText(t).width > 190 && t.length > 4) t = t.slice(0, -2);
-      if (t !== p) t = t.trim() + "…";
-      x.fillText(t, 262, 9); x.restore();
-    });
-    x.beginPath(); x.arc(0, 0, 38, 0, 7); x.fillStyle = V("foil"); x.fill(); x.lineWidth = 5; x.strokeStyle = V("midnight"); x.stroke();
-    x.fillStyle = V("cranberry"); x.beginPath(); x.arc(0, 0, 14, 0, 7); x.fill();
-    const btn = $("wheel-spin"), res = $("wheel-result"), once = c.wheel.once !== false;
-    let rot = 0;
-    const land = (idx) => { rot += 360 * 5 + ((((360 - (idx + .5) * seg) - (rot % 360)) % 360) + 360) % 360; cv.style.transform = `rotate(${rot}deg)`; };
-    let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (once && saved !== null && prizes[+saved]) { cv.style.transition = "none"; land(+saved); res.textContent = prizes[+saved]; btn.hidden = true; }
-    btn.onclick = () => {
-      const idx = Math.floor(Math.random() * n);
-      btn.disabled = true; res.textContent = ""; land(idx);
-      if (once) { try { localStorage.setItem(KEY, idx); } catch (e) {} }
-      setTimeout(() => { res.textContent = prizes[idx]; window.earnStar("wheel"); if (once) btn.hidden = true; else { btn.disabled = false; btn.textContent = "Ещё раз"; } }, calm() ? 60 : 5200);
-    };
-  }
-
   // 4. Заиндевевшее окно на входе: протри стекло, чтобы открыть обложку
   let fired = false;
-  document.addEventListener("pointerdown", (e) => {
+  document.addEventListener("click", (e) => {
     if (fired || c.frostIntro === false || !e.target.closest("#open-envelope-btn")) return;
     try { if (sessionStorage.getItem("midnight_frost")) return; } catch (er) {}
     fired = true;
-    if (!calm()) setTimeout(frost, 2300);
+    if (!calm()) frost();
   });
   function frost() {
     const box = document.createElement("div"); box.id = "frost";
     box.innerHTML = '<canvas></canvas><p class="frost-hint">Протри стекло пальцем</p><button type="button" class="frost-skip">Пропустить</button>';
-    document.body.appendChild(box);
+    document.body.appendChild(box); requestAnimationFrame(() => box.classList.add("in")); window.soundFX && soundFX.sfx("whoosh");
     const cv = box.querySelector("canvas"), hint = box.querySelector(".frost-hint"), x = cv.getContext("2d");
     cv.width = innerWidth; cv.height = innerHeight;
     const g = x.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, "rgba(196,216,240,.94)"); g.addColorStop(1, "rgba(228,241,255,.97)"); x.fillStyle = g; x.fillRect(0, 0, cv.width, cv.height);
@@ -146,8 +122,10 @@
       x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
     }
     const e = x.createRadialGradient(cv.width / 2, cv.height / 2, cv.height * .2, cv.width / 2, cv.height / 2, cv.height * .75); e.addColorStop(0, "rgba(255,255,255,0)"); e.addColorStop(1, "rgba(255,255,255,.55)"); x.fillStyle = e; x.fillRect(0, 0, cv.width, cv.height);
+    const fern = (px, py, a, l, d) => { if (d > 4 || l < 5) return; const ex = px + Math.cos(a) * l, ey = py + Math.sin(a) * l; x.strokeStyle = `rgba(255,255,255,${.2 + d * .06})`; x.lineWidth = Math.max(.5, 2 - d * .4); x.beginPath(); x.moveTo(px, py); x.lineTo(ex, ey); x.stroke(); fern(ex, ey, a - .6, l * .62, d + 1); fern(ex, ey, a + .6, l * .62, d + 1); fern(ex, ey, a, l * .72, d + 1); };
+    for (let k = 0; k < 34; k++) { const s = k % 4, W = cv.width, H = cv.height, px = s < 2 ? Math.random() * W : s === 2 ? 0 : W, py = s === 0 ? 0 : s === 1 ? H : Math.random() * H, ang = Math.atan2(H / 2 - py, W / 2 - px) + (Math.random() - .5) * .9; fern(px, py, ang, 70 + Math.random() * 70, 0); }
     const close = () => { box.classList.add("gone"); setTimeout(() => box.remove(), 900); try { sessionStorage.setItem("midnight_frost", "1"); } catch (er) {} };
-    wipe(cv, { r: 36, cell: 26, need: .5, onStart: () => hint.classList.add("hide"), onDone: close });
+    wipe(cv, { r: 40, cell: 26, need: .72, sfx: "wipe", onStart: () => hint.classList.add("hide"), onDone: close });
     box.querySelector(".frost-skip").onclick = close;
   }
 })();
