@@ -136,12 +136,16 @@ document.addEventListener("DOMContentLoaded", () => {
   let touchStartX = 0;
   let touchStartY = 0;
   const bookEl = document.getElementById("magazine-book");
+  let swipeBlocked = false;
+  const NOSWIPE = "canvas,button,input,textarea,audio,select,a,label,.globe,.spark-stage,.erase-stage,.scratch-card,.wheel-wrap,.lights-board,.fate-list,.tbl,.ymap,.bingo,.hs-signs,.fr-list,.cpn-list,.ornaments-layer,.tree-container,[data-noswipe]";
   bookEl.addEventListener("touchstart", (e) => {
+    swipeBlocked = !!(e.target.closest && e.target.closest(NOSWIPE));
     touchStartX = e.changedTouches[0].screenX;
     touchStartY = e.changedTouches[0].screenY;
   }, { passive: true });
 
   bookEl.addEventListener("touchend", (e) => {
+    if (swipeBlocked) return;
     const dx = e.changedTouches[0].screenX - touchStartX;
     const dy = e.changedTouches[0].screenY - touchStartY;
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
