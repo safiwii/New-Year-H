@@ -62,6 +62,7 @@
   }
   function load(i) {
     if (audio) { audio.pause(); audio = null; }
+    window.SynthMusic && SynthMusic.stop();
     clearInterval(fakeTimer); fakeT = 0; cur = i; meta();
     const t = list[i];
     if (t.audioSrc) {
@@ -72,14 +73,14 @@
     }
     tick();
   }
-  function startFake() { clearInterval(fakeTimer); fakeTimer = setInterval(() => { fakeT += 0.25; if (fakeT >= FAKE) go(1); tick(); }, 250); }
+  function startFake() { window.SynthMusic && SynthMusic.start(cur); clearInterval(fakeTimer); fakeTimer = setInterval(() => { fakeT += 0.25; if (fakeT >= FAKE) go(1); tick(); }, 250); }
   function play() {
     playing = true; started = true;
     if (audio) audio.play().catch(() => {}); else startFake();
     if (!earned) { earned = true; window.earnStar && window.earnStar("soundtrack"); }
     duck(true); ui();
   }
-  function pause() { playing = false; if (audio) audio.pause(); clearInterval(fakeTimer); duck(false); ui(); }
+  function pause() { window.SynthMusic && SynthMusic.stop(); playing = false; if (audio) audio.pause(); clearInterval(fakeTimer); duck(false); ui(); }
   function go(d, animate) {
     const was = playing, n = (cur + d + list.length) % list.length;
     load(n);
