@@ -97,7 +97,7 @@ const ISSUE_CONFIG = {
   },
 
   cover: {
-    photo: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+    photo: "https://i.postimg.cc/bN0fVqGL/f9aad8a9fd827be4c858f75cd3f048de.jpg",
     teasers: [
       "12 главных кадров уходящего года",
       "Голоса тех, кто всегда рядом",
