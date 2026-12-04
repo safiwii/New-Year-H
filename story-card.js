@@ -135,9 +135,10 @@
     c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 20; c.fillText(o.name, W / 2, 1430); c.shadowBlur = 0;
     c.fillStyle = V("paper"); c.font = `italic 400 54px ${F}`; c.fillText(o.sub, W / 2, 1510);
     if (o.variant === "hero") {
-      o.stars.forEach((on, i) => star(c, W / 2 - ((o.stars.length - 1) / 2) * 62 + i * 62, 1590, 21, on));
+      const per = o.stars.length > 14 ? Math.ceil(o.stars.length / 2) : o.stars.length, gap = Math.min(62, 800 / Math.max(1, per - 1)), rr = Math.min(21, gap * .36);
+      o.stars.forEach((on, i) => { const row = Math.floor(i / per), inRow = Math.min(per, o.stars.length - row * per); star(c, W / 2 - ((inRow - 1) / 2) * gap + (i % per) * gap, 1570 + row * 54, rr, on); });
       c.fillStyle = V("mist"); c.font = `500 28px ${S}`;
-      c.fillText(`Собрано звёзд: ${o.stars.filter(Boolean).length} из ${o.stars.length}`, W / 2, 1655);
+      c.fillText(`Собрано звёзд: ${o.stars.filter(Boolean).length} из ${o.stars.length}`, W / 2, 1668);
     }
     c.fillStyle = V("foil"); c.font = `italic 400 42px ${F}`;
     wrap(c, o.note || "", 780).slice(0, 2).forEach((ln, i) => c.fillText(ln, W / 2, 1730 + i * 54));
