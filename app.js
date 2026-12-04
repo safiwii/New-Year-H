@@ -735,4 +735,3 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStarsUI();
   animationLoop();
 });
-
