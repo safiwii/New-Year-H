@@ -12,7 +12,7 @@
   function start(i) {
     stop(); const e = window.soundFX; if (!e) return; e.init();
     const c = e.ctx, p = PR[i % PR.length], beat = 60 / p.bpm / 2; running = true;
-    out = c.createGain(); out.gain.setValueAtTime(0, c.currentTime); out.gain.linearRampToValueAtTime(e.muted ? 0 : .55, c.currentTime + .5); out.connect(c.destination);
+    out = c.createGain(); out.gain.setValueAtTime(0, c.currentTime); out.gain.linearRampToValueAtTime(e.muted ? 0 : 2.2, c.currentTime + .5); out.connect(c.destination);
     const ir = c.createBuffer(2, c.sampleRate * 2, c.sampleRate);
     for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 3); }
     const verb = c.createConvolver(); verb.buffer = ir; const wet = c.createGain(); wet.gain.value = .55; verb.connect(wet); wet.connect(out);
