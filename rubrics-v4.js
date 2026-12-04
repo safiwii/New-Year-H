@@ -15,12 +15,12 @@
     if (sp) {
       const num = sp.querySelector(".stat-big-number");
       if (num) {
-        let busy = false;
+        let busy = false, doneTxt = "";
         new MutationObserver(() => {
-          if (busy) return; const txt = num.textContent, m = txt.match(/\d[\d\s.,]*/); if (!m || calm()) return;
+          if (busy || num.textContent === doneTxt) return; const txt = num.textContent, m = txt.match(/\d[\d\s.,]*/); if (!m || calm()) return;
           const target = parseFloat(m[0].replace(/\s/g, "").replace(",", ".")), pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length); if (!isFinite(target) || target < 2) return;
           busy = true; const t0 = performance.now(), dur = 900 + Math.min(900, target * 3), fmt = (v) => Math.round(v).toLocaleString("ru-RU"); let last = -1;
-          (function step(now) { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = target * e; num.textContent = pre + fmt(v) + post; const q = Math.floor(e * 14); if (q !== last) { last = q; snd("tick"); } if (k < 1) requestAnimationFrame(step); else { num.textContent = pre + fmt(target) + post; snd("bulb", 5); busy = false; } })(t0);
+          (function step(now) { const k = sp.classList.contains("active") ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3), v = target * e; num.textContent = pre + fmt(v) + post; const q = Math.floor(e * 14); if (q !== last) { last = q; snd("tick"); } if (k < 1) requestAnimationFrame(step); else { num.textContent = doneTxt = pre + fmt(target) + post; if (sp.classList.contains("active")) snd("bulb", 5); busy = false; } })(t0);
         }).observe(num, { childList: true, characterData: true, subtree: true });
       }
     }
