@@ -265,19 +265,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  cfg.soundtrack.forEach((track, idx) => {
-    const li = document.createElement("li");
-    li.className = "track-row";
-    li.innerHTML = `
-      <div class="track-meta">
-        <strong>${track.title}</strong>
-        <span>${track.artist}</span>
-      </div>
-      <span style="color:var(--foil); font-size:14px;">Слушать</span>
-    `;
-    li.addEventListener("click", () => selectTrack(idx));
-    tracklistEl.appendChild(li);
-  });
   if (cfg.soundtrack.length) {
     document.getElementById("vinyl-cover-img").src = cfg.soundtrack[0].cover;
   }
@@ -300,12 +287,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let pos = 0;
+    bodyEl.classList.add("typing");
     const timer = setInterval(() => {
       bodyEl.textContent = fullText.slice(0, pos + 2);
       if (pos % 8 === 0) soundFX.playTypeClick();
       pos += 2;
       if (pos >= fullText.length) {
         clearInterval(timer);
+        bodyEl.classList.remove("typing");
+        soundFX.sfx && soundFX.sfx("bulb", 6);
         earnStar(3);
       }
     }, 24);
@@ -745,3 +735,4 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStarsUI();
   animationLoop();
 });
+
