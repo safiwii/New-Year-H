@@ -68,3 +68,38 @@ html :where(button, a, [role="button"], input, textarea):focus-visible { outline
 @media (prefers-reduced-motion: reduce) {
   html #glitter, html #guide, html .garland-glow, html #snow-canvas { display: none !important; }
 }
+
+/* 8. Металл: золото и серебро с бликами вместо плоского жёлтого и серого */
+html:root { --metal: linear-gradient(135deg,#7A5516 0%,#D6A53A 20%,#FFF0B0 40%,#E8B94C 58%,#A87A22 78%,#F2D27A 100%); }
+html[data-palette="silver"] { --metal: linear-gradient(135deg,#566470 0%,#B4BFC8 22%,#FFFFFF 42%,#C9D3DB 60%,#76848F 80%,#E7EDF1 100%); }
+html[data-palette="wine"] { --metal: linear-gradient(135deg,#6E4A14 0%,#CFA14A 22%,#FBE7B2 42%,#DDB05A 60%,#92692A 80%,#EBCB86 100%); }
+html:root, html[data-palette="silver"], html[data-palette="wine"] { --foil-grad: var(--metal); }
+
+/* 9. Печать: тиснёный металлический оттиск с зубчатым краем, цвет по палитре */
+html .wax-seal {
+  background: var(--metal); border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  box-shadow: 0 10px 24px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,255,255,.65), inset 0 -6px 10px rgba(0,0,0,.35);
+}
+html .wax-seal::before {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(var(--ink-rgb), .34) 0 3deg, transparent 3deg 10deg);
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%); mask: radial-gradient(circle, transparent 66%, #000 68%);
+}
+html .wax-seal::after { inset: 11px; border: 2px solid rgba(var(--ink-rgb), .32); box-shadow: 0 1px 1px rgba(255,255,255,.45), inset 0 1px 2px rgba(0,0,0,.3); }
+html .wax-monogram { color: rgba(var(--ink-rgb), .82); text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 -1px 1px rgba(0,0,0,.35); }
+html .envelope-card .wax-seal { animation: sealPulse 3.2s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(var(--foil-rgb), .35)); }
+
+/* 10. Содержание: все звёзды помещаются в раму, собранные мерцают в цвет палитры */
+html .stars-board { gap: 2px 0; padding: 10px 2px; overflow: hidden; }
+html .star-slot { height: auto; min-width: 0; aspect-ratio: 1; font-size: min(20px, 5vw); }
+html .star-slot svg { width: min(78%, 22px); height: auto; }
+html .star-slot.earned { color: var(--foil-shadow); transform: none; animation: starTwinkle 2.8s ease-in-out infinite; }
+html .star-slot.earned:nth-child(3n) { animation-delay: .6s; }
+html .star-slot.earned:nth-child(3n+1) { animation-delay: 1.3s; }
+@keyframes starTwinkle { 50% { filter: drop-shadow(0 0 9px rgba(var(--foil-rgb), 1)); transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { html .star-slot.earned { animation: none; } }
+
+/* 11. Рама звёзд: размер звёзд считается от ширины рамы, поэтому они всегда помещаются */
+html .stars-board { container-type: inline-size; }
+html .star-slot { font-size: min(20px, 5.4cqw); }
+html .star-slot svg { width: 1em; height: 1em; }
