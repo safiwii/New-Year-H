@@ -79,10 +79,11 @@
   const sealedBox = document.createElement("div"); sealedBox.className = "cap-sealed";
   new MutationObserver(async () => {
     if (result.classList.contains("hidden") || sealedBox.parentNode) return;
-    const d = { letter: letter.value.trim(), goals: [...page.querySelectorAll(".goal-chip.selected")].map((x) => x.textContent), photo, audio: audioBlob, savedAt: Date.now() };
+    const d = { letter: letter.value.trim(), goals: [...page.querySelectorAll(".goal-chip.selected")].map((x) => x.textContent), photo, audio: audioBlob, savedAt: Date.now(), envelope: window.CapsuleEnv ? CapsuleEnv.get() : null };
     await kvSet(d);
     sealedBox.innerHTML = `<p class="capsule-saved-note">Капсула запечатана до ${dateRu}. Чтобы не забыть про неё, добавьте напоминание.</p>`;
     const t = tools(); t.querySelector(".cap-dl").onclick = () => download(d); sealedBox.appendChild(t); result.appendChild(sealedBox);
+    if (window.CapsuleEnv) { const ev = document.createElement("div"); ev.className = "cap-env-out"; CapsuleEnv.render(ev, d.envelope); sealedBox.prepend(ev); CapsuleEnv.sealFx(ev); }
   }).observe(result, { attributes: true, attributeFilter: ["class"] });
 
   // Возврат на страницу: запечатана или уже открыта
@@ -99,6 +100,7 @@
       const days = Math.ceil((open.getTime() - Date.now()) / 86400000);
       p.innerHTML = `<h3>Капсула запечатана</h3><p class="cap-note">Откроется ${dateRu}, через ${days} дн.</p>`;
     }
+    if (window.CapsuleEnv && d.envelope) { const ev = document.createElement("div"); ev.className = "cap-env-out"; CapsuleEnv.render(ev, d.envelope); p.prepend(ev); }
     const t = tools(); t.querySelector(".cap-dl").onclick = () => download(d); p.appendChild(t);
     const row = document.createElement("div"); row.className = "cap-tools";
     if (c.demoMode && !opened) { const b = document.createElement("button"); b.className = "cap-btn"; b.textContent = "Демо: открыть капсулу сейчас"; b.onclick = () => panel(true); row.appendChild(b); }
