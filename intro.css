@@ -1,0 +1,53 @@
+/* Вход, обложка с кнопкой «Начать» и загрузка. Цвета только из палитры. */
+#intro { display: none; }
+#intro [hidden] { display: none !important; }
+html.js-intro #intro { display: block; position: fixed; inset: 0; z-index: 9000; overflow: hidden; touch-action: manipulation;
+  background: radial-gradient(120% 90% at 50% 18%, var(--night-hi) 0%, var(--midnight) 55%, var(--midnight-deep) 100%); }
+#intro #in-cv, #intro #in-frost { position: absolute; inset: 0; width: 100%; height: 100%; }
+#intro #in-frost { z-index: 2; touch-action: none; }
+#intro.thaw { background: transparent; }
+#intro.out { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.in-hint { position: absolute; left: 0; right: 0; top: calc(44% + min(33vw, 22vh) + 30px); margin: 0; text-align: center; z-index: 3; pointer-events: none;
+  font: italic 500 21px var(--font-serif); color: var(--foil-light); animation: inBreath 2.4s ease-in-out infinite; }
+.in-hint.gone { opacity: 0; transition: opacity .5s; animation: none; }
+.in-hint.on-frost { top: auto; bottom: 14%; opacity: 1; color: var(--midnight); text-shadow: 0 1px 8px rgba(255,255,255,.9); }
+@keyframes inBreath { 50% { opacity: .55; transform: translateY(-2px); } }
+.in-flake { position: absolute; left: 50%; bottom: 9%; z-index: 3; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: none; border: 0; color: var(--foil-light); cursor: pointer; opacity: 0; }
+.in-flake.in { opacity: 1; animation: inUp .9s cubic-bezier(.22, 1, .36, 1) both; }
+.in-flake svg { width: 76px; height: 76px; padding: 16px; border-radius: 50%; border: 1px solid rgba(var(--foil-rgb), .6); background: rgba(var(--mid-rgb), .6);
+  box-shadow: 0 0 0 0 rgba(var(--foil-rgb), .5); animation: inRing 2.4s ease-out infinite; }
+.in-flake span { font: italic 500 19px var(--font-serif); }
+@keyframes inUp { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes inRing { to { box-shadow: 0 0 0 22px rgba(var(--foil-rgb), 0); } }
+.in-skip { position: absolute; right: 12px; bottom: 12px; z-index: 4; min-height: 44px; padding: 0 14px; background: none; border: 0; color: var(--mist); font: 500 14px var(--font-sans); opacity: .75; cursor: pointer; }
+html.js-intro #envelope-screen { visibility: visible; }
+
+/* Обложка: одна кнопка «Начать» из металла палитры */
+body.on-cover #prev-page-btn, body.on-cover #page-indicator { display: none; }
+body.on-cover .page-nav-bar { display: flex; justify-content: center; }
+body.on-cover #next-page-btn { position: relative; overflow: hidden; font-size: 0; width: min(78%, 320px); min-height: 58px; border: 0; border-radius: 999px; background: var(--metal);
+  box-shadow: 0 16px 32px -14px rgba(var(--foil-rgb), .6), inset 0 1px 1px rgba(255,255,255,.75), inset 0 -3px 6px rgba(0,0,0,.25); animation: startPulse 2.8s ease-in-out infinite; }
+body.on-cover #next-page-btn::after { content: "Начать"; font: 600 23px/1 var(--font-serif); letter-spacing: .05em; color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+body.on-cover #next-page-btn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%); transform: translateX(-120%); animation: startShine 3.6s ease-in-out infinite; }
+@keyframes startPulse { 50% { transform: scale(1.025); } }
+@keyframes startShine { 55%, 100% { transform: translateX(120%); } }
+.cover-hero-name { color: var(--foil-light); text-shadow: 0 0 22px rgba(var(--foil-rgb), .45), 0 3px 14px rgba(0,0,0,.55); }
+.cover-layout::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: radial-gradient(1.5px 1.5px at 12% 18%, var(--foil-light) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 82% 12%, var(--foil-light) 50%, transparent 51%), radial-gradient(2px 2px at 68% 34%, var(--foil) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 24% 52%, var(--foil-light) 50%, transparent 51%), radial-gradient(2px 2px at 90% 60%, var(--foil) 50%, transparent 51%);
+  animation: coverTw 4.2s ease-in-out infinite alternate; }
+@keyframes coverTw { to { opacity: .15; } }
+
+/* Загрузка: тёмный экран, звезда и блестящая полоса */
+#loader { position: fixed; inset: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; opacity: 0; transition: opacity .6s ease;
+  background: radial-gradient(110% 80% at 50% 30%, var(--night-hi) 0%, var(--midnight) 55%, var(--midnight-deep) 100%); }
+#loader.on { opacity: 1; } #loader.off { opacity: 0; pointer-events: none; }
+.ld-star { width: 64px; height: 64px; fill: var(--foil-light); filter: drop-shadow(0 0 14px rgba(var(--foil-rgb), .8)); animation: ldTw 1.8s ease-in-out infinite; }
+@keyframes ldTw { 50% { transform: scale(.82) rotate(18deg); opacity: .7; } }
+.ld-t { margin: 0; font: italic 500 21px var(--font-serif); color: var(--foil-light); min-height: 1.4em; }
+.ld-bar { position: relative; width: min(74%, 300px); height: 10px; border-radius: 99px; background: rgba(var(--foil-rgb), .14); border: 1px solid rgba(var(--foil-rgb), .45); }
+.ld-bar i { position: absolute; left: 0; top: -1px; bottom: -1px; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--foil-dark), var(--foil-light), var(--foil), var(--foil-light), var(--foil-dark)); background-size: 200% 100%; animation: ldShine 1.4s linear infinite; box-shadow: 0 0 16px rgba(var(--foil-rgb), .8); }
+@keyframes ldShine { to { background-position: -200% 0; } }
+.ld-sp { position: absolute; top: 50%; width: 5px; height: 5px; margin: -2px 0 0 -2px; background: var(--foil-light); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: ldSp .9s ease-out forwards; }
+@keyframes ldSp { to { transform: translate(var(--dx), -26px) scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .in-hint, .in-flake svg, body.on-cover #next-page-btn, body.on-cover #next-page-btn::before, .cover-layout::after, .ld-star, .ld-bar i { animation: none; } }
