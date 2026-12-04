@@ -15,7 +15,7 @@
         const opts = qb.querySelector(".quiz-options");
         if (opts && !opts.dataset.fx) {
           opts.dataset.fx = "1";
-          [...opts.children].forEach((b, i) => { const t = b.textContent; b.innerHTML = `<i class="qo-l">${LET[i]}</i><span class="qo-t"></span>`; b.querySelector(".qo-t").textContent = t; });
+          [...opts.children].forEach((b, i) => { const t = b.textContent; b.innerHTML = `<i class="qo-l" aria-hidden="true"></i><span class="qo-t"></span>`; b.querySelector(".qo-t").textContent = t; });
           const p = qb.querySelector("p"), m = p && p.textContent.match(/(\d+)\D+(\d+)/);
           if (m) { const n = +m[2], k = +m[1]; p.className = "quiz-prog"; p.removeAttribute("style"); p.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join(""); }
         }
