@@ -1,0 +1,56 @@
+/* Пункты 21-22: снежный шар, бенгальский огонь, гирлянда желаний, хлопушка: полки, ночные пейзажи, окно с шторами, праздничный стол. Цвета только из палитры. */
+.fd-host { position: relative; container-type: inline-size; }
+.fd { position: absolute; width: calc(var(--w) * 1cqw); background-repeat: no-repeat; transform: translate(-50%, var(--ty, -50%)) rotate(var(--r, 0deg)); filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); pointer-events: none; z-index: var(--z, 3); }
+.fd-sp { position: absolute; z-index: 6; width: 10px; height: 10px; background: var(--foil-light); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); pointer-events: none; animation: cTw 3.4s ease-in-out infinite; }
+.fd-gar { position: absolute; left: -3%; top: 0; width: 106%; height: 44px; overflow: visible; pointer-events: none; z-index: 4; }
+
+/* 21. Снежный шар: шар на каминной полке с гирляндой, колокольчиками и подарками */
+.gl-scene { position: relative; padding-top: 40px; margin-top: 8px; container-type: inline-size; }
+.gl-scene::after { content: ""; position: absolute; left: -3%; right: -3%; bottom: -14px; height: 26px; border-radius: 8px; z-index: 0; background: linear-gradient(180deg, #D6A96F, #8B5C31); box-shadow: inset 0 2px 2px rgba(255,255,255,.4), 0 14px 18px -8px rgba(0,0,0,.7); }
+.gl-scene .gl { position: relative; z-index: 1; }
+html .gl-base { background: var(--metal); box-shadow: inset 0 2px 3px rgba(255,255,255,.7), inset 0 -6px 10px rgba(0,0,0,.35), 0 12px 16px -6px rgba(0,0,0,.6); }
+html .gl-plaque { color: rgba(var(--ink-rgb), .85); text-shadow: 0 1px 0 rgba(255,255,255,.55); font-style: italic; }
+html .gl-scene .gl-globe { filter: drop-shadow(0 0 26px rgba(255,208,128,.22)); }
+
+/* Бенгальский огонь: ночной пейзаж, а не пустая рамка */
+.sk-wrap { position: relative; margin: 30px 8px 6px; container-type: inline-size; }
+html .spark-stage { margin: 0; border-radius: 12px; background: var(--midnight-deep); box-shadow: 0 0 0 3px var(--midnight-deep), 0 0 0 9px var(--foil-shadow), 0 0 0 10px var(--foil-dark), 0 26px 40px -12px rgba(0,0,0,.75); }
+.sk-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+html .spark-stage canvas { position: relative; z-index: 1; }
+html .spark-hint { z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,.7); color: var(--foil-light); }
+.sk-star { animation: cTw 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sk-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.sk-snow i { position: absolute; top: -8px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .75; animation: skFall linear infinite; }
+@keyframes skFall { to { transform: translate(var(--dx), 420px); } }
+html .spark-burn { height: 7px; margin: 14px 2px 12px; border-radius: 6px; background: rgba(var(--foil-rgb), .16); box-shadow: inset 0 0 0 1px rgba(var(--foil-rgb), .4); }
+html .spark-burn i { background: linear-gradient(90deg, var(--foil-dark), var(--foil-light)); box-shadow: 0 0 10px rgba(var(--foil-rgb), .9); }
+
+/* 22. Гирлянда желаний: окно в снежную ночь с шторами и подоконником */
+html .lt-room { margin: 30px 6px 14px; border-radius: 6px; container-type: inline-size; background: radial-gradient(60% 40% at 74% 18%, rgba(255,246,218,.35), transparent 70%), linear-gradient(180deg, var(--midnight-deep), var(--night-hi) 70%, var(--mist) 140%);
+  box-shadow: 0 0 0 3px var(--midnight-deep), 0 0 0 10px var(--foil-shadow), 0 0 0 11px var(--foil-dark), 0 26px 40px -12px rgba(0,0,0,.75); overflow: hidden; }
+html .lt-room::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 15%; z-index: 3; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 5px, transparent 5px 13px), linear-gradient(90deg, var(--cranberry-deep), var(--cranberry-dark)); box-shadow: 8px 0 18px rgba(0,0,0,.5); border-radius: 0 0 40% 0 / 0 0 22% 0; }
+html .lt-room::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 15%; z-index: 3; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 5px, transparent 5px 13px), linear-gradient(270deg, var(--cranberry-deep), var(--cranberry-dark)); box-shadow: -8px 0 18px rgba(0,0,0,.5); border-radius: 0 0 0 40% / 0 0 0 22%; }
+.lt-mull { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, transparent 49.4%, rgba(var(--foil-rgb), .5) 49.4% 50.6%, transparent 50.6%), linear-gradient(180deg, transparent 56.4%, rgba(var(--foil-rgb), .5) 56.4% 57.6%, transparent 57.6%); }
+.lt-sill { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; z-index: 4; background: linear-gradient(180deg, rgba(255,255,255,.95), #E9E0D0 40%, #B9A98E); box-shadow: 0 -6px 14px rgba(0,0,0,.45); }
+.lt-fl { position: absolute; top: -6px; z-index: 1; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; pointer-events: none; animation: skFall linear infinite; }
+html .lt-room .lt-glow { z-index: 2; }
+html .lt-room .lt-svg { z-index: 2; }
+html .lt-tag { filter: drop-shadow(0 12px 14px rgba(0,0,0,.4)); }
+
+/* Хлопушка: праздничный стол с тарелкой, клетчатой скатертью и свечой */
+.cr-table { position: relative; margin: 14px 4px 6px; padding: 38px 6px 30px; border-radius: 22px; overflow: hidden; container-type: inline-size;
+  background: repeating-linear-gradient(0deg, rgba(var(--cran-rgb), .34) 0 18px, transparent 18px 36px), repeating-linear-gradient(90deg, rgba(var(--cran-rgb), .34) 0 18px, transparent 18px 36px), linear-gradient(180deg, var(--paper-hi), var(--paper-lo));
+  box-shadow: inset 0 0 0 2px rgba(var(--foil-rgb), .7), 0 22px 30px -20px rgba(var(--ink-rgb), .7); }
+.cr-table::before { content: ""; position: absolute; left: 50%; top: 50%; width: 92%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle, #fff 0 52%, #F2ECE0 53% 60%, var(--foil) 61% 62.4%, #fff 63% 82%, rgba(0,0,0,.1) 83% 84.5%, transparent 85%); box-shadow: 0 26px 34px -18px rgba(0,0,0,.55); }
+.cr-table .ck { position: relative; z-index: 2; margin: 10px auto; }
+.cr-candle { position: absolute; left: 7%; bottom: 8%; z-index: 4; width: 20px; height: 62px; border-radius: 4px 4px 2px 2px; background: linear-gradient(90deg, #F4E9D2, #fff 40%, #E5D6B8); box-shadow: 0 6px 8px rgba(0,0,0,.35); }
+.cr-candle::before { content: ""; position: absolute; left: 50%; top: -22px; width: 12px; height: 22px; margin-left: -6px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 50% 70%, #fff, #FFE08A 40%, #F59E3B 75%, transparent); box-shadow: 0 0 22px 8px rgba(255,200,110,.55); animation: crFlame 1.4s ease-in-out infinite alternate; }
+@keyframes crFlame { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.12, 1.06) rotate(3deg); } }
+html .ck-hint { position: relative; z-index: 2; }
+html .ck-slip { position: relative; margin-top: 14px; padding: 20px 22px 24px; background: linear-gradient(180deg, var(--paper-hi), var(--paper)); color: var(--ink); font: italic 500 19px/1.45 var(--font-serif); text-wrap: pretty; box-shadow: inset 0 0 0 1px rgba(var(--foil-rgb), .7), inset 4px 0 0 var(--cranberry);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px), 75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px), 45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px), 15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px)); }
+@media (prefers-reduced-motion: reduce) { .sk-star, .sk-snow i, .lt-fl, .cr-candle::before, .fd-sp { animation: none; } }
+/* Провод гирлянды в окне: хвойный, чтобы читался на ночном небе */
+html .lt-svg path[stroke="var(--night-hi)"] { stroke: #2C5E45; }
+html .lb-g { fill: rgba(var(--foil-rgb), .2); stroke: rgba(var(--foil-rgb), .8); }
