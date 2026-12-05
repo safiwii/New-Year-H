@@ -1,0 +1,82 @@
+/* Пункты 24-27: звёздная карта года, книжка купонов с отрыванием, бинго-карточка, письма на верёвке. Цвета только из палитры. */
+:root { --star4: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); --star5: polygon(50% 0, 61% 36%, 98% 38%, 68% 59%, 79% 95%, 50% 74%, 21% 95%, 32% 59%, 2% 38%, 39% 36%); }
+
+/* 24. Карта года: звёздное небо с циферблатом месяцев, точки складываются в созвездие */
+.sm { position: relative; width: 100%; aspect-ratio: 320 / 400; container-type: inline-size; margin: 6px 0 10px; border-radius: 18px; overflow: hidden; background: radial-gradient(90% 70% at 50% 40%, var(--night-hi), var(--midnight-deep)); box-shadow: inset 0 0 0 2px rgba(var(--foil-rgb), .6), 0 22px 34px -20px rgba(0,0,0,.8); }
+.sm-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sm-line { fill: none; stroke: var(--foil-light); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 3 5; opacity: .85; filter: drop-shadow(0 0 3px rgba(var(--foil-rgb), .9)); }
+.sm-tw { animation: cTw 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sm-pin { position: absolute; z-index: 2; width: 13cqw; aspect-ratio: 1; margin: -6.5cqw 0 0 -6.5cqw; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.sm-pin::before { content: ""; position: absolute; inset: 0; background: var(--metal); clip-path: var(--star4); filter: drop-shadow(0 0 5px rgba(var(--foil-rgb), .95)); transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); animation: smPulse 3s ease-in-out infinite; }
+.sm-pin span { position: relative; font: 700 3.4cqw var(--font-sans); color: var(--ink); }
+.sm-pin.on::before { background: var(--cranberry-hi); }
+.sm-pin.on span { color: #fff; }
+.sm-pin.cur::before { transform: scale(1.3) rotate(18deg); }
+.sm-pin small { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; font: italic 500 3.7cqw var(--font-serif); color: var(--foil-light); text-shadow: 0 1px 6px rgba(0,0,0,.9); pointer-events: none; }
+@keyframes smPulse { 50% { transform: scale(.88) rotate(6deg); } }
+.sm-card { min-height: 104px; margin-top: 4px; padding: 16px 18px; border-radius: 14px; text-align: center; background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo)); box-shadow: inset 0 0 0 1px rgba(var(--foil-rgb), .7), 0 14px 22px -16px rgba(var(--ink-rgb), .6); color: var(--ink); }
+.sm-card b { display: block; margin-bottom: 4px; font: 500 22px var(--font-serif); }
+.sm-card span { font: italic 500 18px/1.45 var(--font-serif); color: rgba(var(--ink-rgb), .82); }
+
+/* 25. Книжка купонов: корешок со скобами, бумажные купоны, корешок-отрывной талон отрывается по перфорации */
+html .cb { position: relative; display: grid; gap: 16px; margin: 8px 0; padding: 20px 12px 16px 26px; border-radius: 8px 18px 18px 8px; background: linear-gradient(180deg, var(--night-hi), var(--midnight-deep)); box-shadow: inset 0 0 0 1px rgba(var(--foil-rgb), .45), 0 24px 36px -20px rgba(0,0,0,.85); }
+html .tk { border-radius: 12px; background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo)); color: var(--ink); box-shadow: 0 12px 18px -12px rgba(0,0,0,.65), inset 0 0 0 1px rgba(var(--foil-rgb), .55);
+  -webkit-mask: radial-gradient(circle 9px at calc(100% - 112px) 0, #0000 97%, #000), radial-gradient(circle 9px at calc(100% - 112px) 100%, #0000 97%, #000); -webkit-mask-composite: source-in; mask: radial-gradient(circle 9px at calc(100% - 112px) 0, #0000 97%, #000), radial-gradient(circle 9px at calc(100% - 112px) 100%, #0000 97%, #000); mask-composite: intersect; }
+html .tk::before { border: 1px solid rgba(var(--foil-rgb), .8); }
+html .tk:nth-child(odd) { transform: rotate(-.6deg); } html .tk:nth-child(even) { transform: rotate(.6deg); }
+html .tk-ic { color: var(--ink); border-color: var(--foil-shadow); background: rgba(var(--foil-rgb), .18); }
+html .tk-t b { font: 500 22px/1.15 var(--font-serif); color: var(--ink); }
+html .tk-t span { color: rgba(var(--ink-rgb), .75); font-family: var(--font-serif); font-style: italic; }
+html .tk-t small { color: rgba(var(--ink-rgb), .6); opacity: 1; }
+html .tk-stub { background: linear-gradient(180deg, var(--cranberry), var(--cranberry-dark)); border-left: 2px dashed rgba(255,255,255,.65); border-radius: 0 12px 12px 0; transform-origin: 0 100%; }
+html .tk-use { color: #fff; font: italic 500 16px/1.2 var(--font-serif); }
+html .tk-stamp { color: var(--cranberry-dark); border-color: var(--cranberry-dark); font-family: var(--font-serif); letter-spacing: .08em; }
+html .tk.used { filter: none; }
+html .tk.used .tk-main { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 7%, calc(100% - 8px) 14%, 100% 21%, calc(100% - 8px) 28%, 100% 35%, calc(100% - 8px) 42%, 100% 49%, calc(100% - 8px) 56%, 100% 63%, calc(100% - 8px) 70%, 100% 77%, calc(100% - 8px) 84%, 100% 91%, calc(100% - 8px) 100%, 0 100%); }
+html .tk.used.torn .tk-stub { visibility: hidden; }
+html .tk.used:not(.torn) .tk-stub { animation: tkTear .95s cubic-bezier(.5, 0, .8, .4) forwards; pointer-events: none; }
+@keyframes tkTear { 20% { transform: rotate(-5deg) translateY(2px); } 100% { transform: translate(46px, 170px) rotate(28deg); opacity: 0; } }
+
+/* 26. Бинго: лотерейная карточка с шарами, фишки-звёзды, собранный ряд светится */
+.bg-head { display: flex; justify-content: center; gap: 8px; margin: 4px 0 14px; }
+.bg-head i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 600 20px var(--font-serif); font-style: normal; color: var(--ink); background: radial-gradient(circle at 32% 28%, #fff, transparent 28%), var(--metal); box-shadow: 0 6px 10px -4px rgba(0,0,0,.6), inset 0 -4px 6px rgba(0,0,0,.28); }
+html .bg { position: relative; padding: 16px 12px; gap: 9px; border-radius: 16px; background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo)); box-shadow: inset 0 0 0 2px rgba(var(--foil-rgb), .8), 0 24px 36px -22px rgba(0,0,0,.8); }
+html .bg-cell { border-radius: 10px; color: var(--ink); background: var(--paper-hi); border: 1px solid rgba(var(--ink-rgb), .22); box-shadow: 0 7px 10px -8px rgba(var(--ink-rgb), .65); font: italic 500 16px/1.25 var(--font-serif); transition: background-color .3s, border-color .3s, transform .25s; }
+html .bg-cell:active { transform: scale(.96); }
+html .bg-cell.on { background: linear-gradient(180deg, rgba(var(--foil-rgb), .32), var(--paper-hi)); border-color: var(--foil-shadow); }
+html .bg-stamp { left: auto; right: 4px; top: 4px; margin: 0; width: 28px; height: 28px; border-radius: 0; background: var(--metal); clip-path: var(--star5); filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+html .bg-cell.row { border-color: var(--foil); box-shadow: 0 0 0 2px var(--foil), 0 0 18px rgba(var(--foil-rgb), .85); animation: bgRow 1.8s ease-in-out infinite; }
+@keyframes bgRow { 50% { box-shadow: 0 0 0 2px var(--foil-light), 0 0 28px rgba(var(--foil-rgb), 1); } }
+html .bg-count { text-align: center; font: italic 500 18px var(--font-serif); color: var(--foil-light); margin: 6px 0 10px; }
+html .bg-win:not(:empty) { padding: 14px 16px; border-radius: 14px; background: linear-gradient(180deg, rgba(var(--foil-rgb), .22), rgba(var(--foil-rgb), .06)); box-shadow: inset 0 0 0 1px rgba(var(--foil-rgb), .6); }
+
+/* 27. Письма друзей: конверты на верёвке с прищепками и огоньками, письмо раскрывается на всю страницу */
+.fl { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; padding: 8px 4px 10px; margin: 10px 0 6px; container-type: inline-size; }
+.fl::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(70% 50% at 50% 0%, rgba(255,208,128,.14), transparent 70%); }
+.fl-env { position: relative; z-index: 1; border: 0; padding: 18px 0 0; background: none; cursor: pointer; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); transform: rotate(var(--r, 0deg)); transform-origin: 50% 0; animation: flSway 6s ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+.fl-env::before { content: ""; position: absolute; left: -6%; right: -6%; top: 4px; height: 2px; background: var(--foil-shadow); box-shadow: 0 0 0 0 transparent; border-radius: 2px; }
+.fl-env::after { content: ""; position: absolute; left: 50%; top: -2px; width: 12px; height: 30px; margin-left: -6px; border-radius: 3px; z-index: 3; background: linear-gradient(90deg, #C9965B, #E7C08A 45%, #A9763F); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.fl-env .ea { filter: drop-shadow(0 12px 10px rgba(0,0,0,.5)); }
+.fl-env:hover, .fl-env:focus-visible { transform: rotate(0) translateY(-4px) scale(1.05); animation-play-state: paused; }
+.fl-name { display: block; margin: 8px auto 0; width: max-content; max-width: 100%; padding: 3px 12px; border-radius: 6px; background: var(--paper-hi); color: var(--ink); font: italic 500 16px var(--font-serif); box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); }
+.fl-env.read .fl-name::after { content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 7px; vertical-align: -1px; background: var(--metal); clip-path: var(--star5); }
+.fl-env.pop .ea-seal { animation: eaStamp .7s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes flSway { from { transform: rotate(calc(var(--r, 0deg) - 1.4deg)); } to { transform: rotate(calc(var(--r, 0deg) + 1.4deg)); } }
+.fl-sheet { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px; background: rgba(var(--deep-rgb), .86); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.fl-sheet.on { opacity: 1; pointer-events: auto; }
+.fl-paper { position: relative; width: min(100%, 340px); max-height: 100%; overflow: auto; padding: 34px 24px 22px 40px; border-radius: 4px; color: var(--ink); transform-origin: 50% 0; background: linear-gradient(90deg, transparent 30px, rgba(var(--cran-rgb), .45) 30px 31.5px, transparent 31.5px), repeating-linear-gradient(180deg, transparent 0 29px, rgba(var(--ink-rgb), .12) 29px 30px), linear-gradient(180deg, var(--paper-hi), var(--paper));
+  box-shadow: 0 30px 50px -20px rgba(0,0,0,.8), inset 0 0 0 1px rgba(var(--foil-rgb), .6); }
+.fl-sheet.on .fl-paper { animation: flUnfold .8s cubic-bezier(.22, 1, .36, 1); }
+@keyframes flUnfold { from { transform: perspective(900px) rotateX(-70deg) translateY(-30px) scaleY(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+.fl-text { margin: 0 0 18px; font: italic 500 20px/30px var(--font-serif); text-wrap: pretty; }
+.fl-sign { display: block; text-align: right; font: 500 23px var(--font-serif); background: var(--metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 0 rgba(0,0,0,.4)); }
+.fl-tape { position: absolute; top: -10px; left: 50%; width: 92px; height: 24px; margin-left: -46px; transform: rotate(-3deg); background: rgba(var(--foil-rgb), .65); box-shadow: 0 2px 3px rgba(0,0,0,.25); }
+.fl-x { display: block; width: 100%; margin-top: 16px; min-height: 44px; border: 1px solid rgba(var(--ink-rgb), .4); border-radius: 12px; background: transparent; color: var(--ink); font: italic 500 17px var(--font-serif); }
+@media (prefers-reduced-motion: reduce) { .fl-env, .sm-pin::before, .sm-tw, html .bg-cell.row { animation: none; } .fl-sheet.on .fl-paper { animation: none; } }
+@keyframes smDraw { to { stroke-dashoffset: -16; } }
+.page.active .sm-line { animation: smDraw 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .page.active .sm-line { animation: none; } }
+/* поправки по проверке: фишки-звёзды выступают за угол клетки, подпись читается на светлой бумаге */
+html .bg-cell { overflow: visible; }
+html .bg-stamp { right: -7px; top: -9px; width: 24px; height: 24px; z-index: 2; }
+.fl-sign { background: linear-gradient(135deg, var(--foil-dark), var(--foil-shadow) 55%, var(--foil-dark)); -webkit-background-clip: text; background-clip: text; filter: none; }
