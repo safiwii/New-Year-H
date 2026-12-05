@@ -41,12 +41,12 @@
         if (l2) { r.fillText(l1, 160, -3); r.fillText(l2, 160, 27); } else r.fillText(l1, 160, 9); r.restore();
         r.fillStyle = V("foil"); r.beginPath(); r.arc(Math.cos(a0) * 296, Math.sin(a0) * 296, 6.5, 0, TAU); r.fill();
       });
-      let a = 0, w = 0, spinning = false, last = performance.now(), lastTick = 0, drag = null, saved = null;
+      let snap = null, a = 0, w = 0, spinning = false, last = performance.now(), lastTick = 0, drag = null, saved = null;
       const flap = $("wh-flap"), res = $("wheel-result"), btn = $("wheel-spin"), conf = $("wh-conf");
       try { saved = localStorage.getItem(KEY); } catch (e) {}
       const idxAt = () => Math.floor((((-a) % TAU) + TAU) % TAU / seg);
       const show = (i) => { res.innerHTML = "<small>Тебе выпало</small><b></b>"; res.querySelector("b").textContent = prizes[i]; res.classList.remove("pop"); void res.offsetWidth; res.classList.add("pop"); };
-      const finish = () => { const i = idxAt(); show(i); snd("win"); conf.width = conf.offsetWidth; conf.height = conf.offsetHeight; confetti(conf, conf.width / 2, conf.height / 2); window.earnStar("wheel"); if (once) { try { localStorage.setItem(KEY, i); } catch (e) {} btn.hidden = true; } else { btn.disabled = false; btn.textContent = "Ещё раз"; } };
+      const finish = () => { const i = idxAt(); { let d = ((-(i + .5) * seg - a) % TAU + TAU) % TAU; if (d > Math.PI) d -= TAU; snap = { f: a, t: a + d, s: performance.now() }; } show(i); snd("win"); conf.width = conf.offsetWidth; conf.height = conf.offsetHeight; confetti(conf, conf.width / 2, conf.height / 2); window.earnStar("wheel"); if (once) { try { localStorage.setItem(KEY, i); } catch (e) {} btn.hidden = true; } else { btn.disabled = false; btn.textContent = "Ещё раз"; } };
       const spin = (v) => { if (spinning) return; spinning = true; w = v; btn.disabled = true; res.innerHTML = ""; snd("whoosh"); };
       if (once && saved !== null && prizes[+saved]) { a = -(+saved + .5) * seg; show(+saved); btn.hidden = true; }
       btn.onclick = () => spin(11 + R() * 6);
@@ -56,17 +56,54 @@
       const up = () => { if (!drag) return; const v = drag.v; drag = null; if (v > 3) spin(cl(v, 8, 20)); };
       ["pointerup", "pointercancel"].forEach((t) => cv.addEventListener(t, up));
       const lights = (now) => { for (let i = 0; i < 24; i++) { const an = (i / 24) * TAU, lit = spinning ? (i + Math.floor(now / 70)) % 2 === 0 : (i + Math.floor(now / 260)) % 4 === 0, bx = Math.cos(an) * 314, by = Math.sin(an) * 314; if (lit) { const g = x.createRadialGradient(bx, by, 0, bx, by, 18); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.4, V("foil")); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(bx - 18, by - 18, 36, 36); } x.fillStyle = lit ? "#fff" : V("foil-dark"); x.beginPath(); x.arc(bx, by, 6.5, 0, TAU); x.fill(); } };
+      // Новогоднее колесо обозрения: деревянная рама, обод из мишуры, спицы с огоньками, подарки-кабинки (приз = подарок под звездой)
+      const glow = (() => { const g = document.createElement("canvas"); g.width = g.height = 40; const q = g.getContext("2d"), r2 = q.createRadialGradient(20, 20, 0, 20, 20, 20); r2.addColorStop(0, "#fff"); r2.addColorStop(.25, "#FFE2A0"); r2.addColorStop(1, "rgba(255,200,110,0)"); q.fillStyle = r2; q.fillRect(0, 0, 40, 40); return g; })();
+      const GC = () => [V("cranberry"), V("paper"), V("foil-shadow"), V("cranberry-hi"), V("night-hi")];
+      const drawFerris = (now) => {
+        const cx = 340, cy = 322, Rr = 248, Rg = 264, hub = 44, gc = GC();
+        x.clearRect(0, 0, S, S);
+        let g = x.createRadialGradient(cx, cy, 30, cx, cy, 340); g.addColorStop(0, "rgba(255,208,128,.34)"); g.addColorStop(1, "rgba(255,208,128,0)"); x.fillStyle = g; x.fillRect(0, 0, S, S);
+        // рама-шалаш и перекладина
+        const wd = x.createLinearGradient(100, 0, 580, 0); wd.addColorStop(0, "#A5703F"); wd.addColorStop(.5, "#E3BC86"); wd.addColorStop(1, "#9B6837");
+        x.lineCap = "round"; x.strokeStyle = wd; x.lineWidth = 20; x.beginPath(); x.moveTo(cx, cy); x.lineTo(112, 628); x.moveTo(cx, cy); x.lineTo(568, 628); x.stroke();
+        x.lineWidth = 10; x.beginPath(); x.moveTo(208, 500); x.lineTo(472, 500); x.stroke();
+        // поднос с шишками, шарами и ёлочками
+        const tr = x.createLinearGradient(0, 612, 0, 668); tr.addColorStop(0, "#C99B63"); tr.addColorStop(1, "#7E552E"); x.fillStyle = tr; x.beginPath(); x.roundRect(54, 612, 572, 52, 26); x.fill();
+        x.fillStyle = "rgba(255,255,255,.88)"; x.beginPath(); x.roundRect(70, 604, 540, 20, 10); x.fill();
+        [[120, 616, 0], [214, 618, 1], [468, 618, 2], [560, 616, 3]].forEach(([px, py, k]) => { if (k % 2) { x.fillStyle = gc[k % 5 === 4 ? 0 : (k % 5)]; x.beginPath(); x.arc(px, py - 4, 14, 0, TAU); x.fill(); x.fillStyle = V("foil"); x.fillRect(px - 4, py - 22, 8, 6); x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.arc(px - 5, py - 9, 4, 0, TAU); x.fill(); } else { x.fillStyle = "#7A5230"; x.beginPath(); x.ellipse(px, py - 6, 12, 18, .35, 0, TAU); x.fill(); x.strokeStyle = "#4B311B"; x.lineWidth = 1.4; for (let r2 = -2; r2 <= 2; r2++) { x.beginPath(); x.moveTo(px - 10, py - 6 + r2 * 6); x.lineTo(px + 10, py - 12 + r2 * 6); x.stroke(); } } });
+        [[168, 612, 30], [512, 612, 34]].forEach(([px, py, h]) => { x.fillStyle = V("foil-dark"); x.beginPath(); x.moveTo(px, py - h * 1.7); x.lineTo(px + h * .62, py); x.lineTo(px - h * .62, py); x.closePath(); x.fill(); x.fillStyle = V("foil-light"); x.fillRect(px - 3, py - h * 1.9, 6, 6); });
+        x.save(); x.translate(cx, cy); x.rotate(a);
+        // обод из мишуры
+        const rg = x.createLinearGradient(-Rr, -Rr, Rr, Rr); rg.addColorStop(0, V("foil-dark")); rg.addColorStop(.5, V("foil-light")); rg.addColorStop(1, V("foil-shadow"));
+        x.strokeStyle = rg; x.lineWidth = 20; x.beginPath(); x.arc(0, 0, Rr, 0, TAU); x.stroke();
+        for (let i = 0; i < 150; i++) { const q = i / 150 * TAU, len = 8 + (i * 37 % 9); x.strokeStyle = i % 3 ? V("foil") : V("foil-light"); x.lineWidth = 2; x.beginPath(); x.moveTo(Math.cos(q) * (Rr - 6), Math.sin(q) * (Rr - 6)); x.lineTo(Math.cos(q + .09) * (Rr + len), Math.sin(q + .09) * (Rr + len)); x.stroke(); x.beginPath(); x.moveTo(Math.cos(q) * (Rr - 6), Math.sin(q) * (Rr - 6)); x.lineTo(Math.cos(q - .08) * (Rr - 6 - len * .8), Math.sin(q - .08) * (Rr - 6 - len * .8)); x.stroke(); }
+        // спицы и огоньки
+        const step = Math.floor(now / (spinning ? 80 : 420));
+        for (let sp = 0; sp < 12; sp++) { const q = sp / 12 * TAU, c0 = Math.cos(q), s0 = Math.sin(q); x.strokeStyle = V("foil"); x.lineWidth = 2.4; x.beginPath(); x.moveTo(c0 * hub, s0 * hub); x.lineTo(c0 * (Rr - 8), s0 * (Rr - 8)); x.stroke();
+          for (let k = 1; k <= 9; k++) { const rr = hub + (Rr - 8 - hub) * k / 10, lit = (k + sp + step) % 3 === 0; x.globalAlpha = lit ? 1 : .35; x.drawImage(glow, c0 * rr - (lit ? 11 : 6), s0 * rr - (lit ? 11 : 6), lit ? 22 : 12, lit ? 22 : 12); } }
+        x.globalAlpha = 1; x.restore();
+        // подарки-кабинки: висят вертикально, чуть покачиваются
+        for (let i = 0; i < n; i++) {
+          const ang = -Math.PI / 2 + (i + .5) * seg + a, gx = cx + Math.cos(ang) * Rg, gy = cy + Math.sin(ang) * Rg, dTop = Math.abs((((ang + Math.PI / 2) % TAU) + 3 * Math.PI) % TAU - Math.PI);
+          const win = !spinning && !drag && dTop < .08, sw = Math.sin(now / 620 + i * 1.7) * .06 - cl(w * .012, -.2, .2), body = gc[i % 4], rib = body === V("paper") ? V("cranberry") : V("foil-light");
+          x.save(); x.translate(gx, gy); x.rotate(sw); x.scale(1.3, 1.3); if (win) { x.scale(1.22, 1.22); x.globalAlpha = .9; x.drawImage(glow, -52, -10, 104, 104); x.globalAlpha = 1; }
+          x.strokeStyle = V("foil-shadow"); x.lineWidth = 2; x.beginPath(); x.moveTo(0, -8); x.lineTo(0, 6); x.stroke();
+          x.fillStyle = body; x.beginPath(); x.roundRect(-23, 6, 46, 40, 5); x.fill(); x.fillStyle = "rgba(0,0,0,.14)"; x.fillRect(-23, 30, 46, 16); x.fillStyle = "rgba(255,255,255,.2)"; x.fillRect(-23, 6, 46, 7);
+          x.fillStyle = rib; x.fillRect(-4.5, 6, 9, 40); x.fillRect(-23, 22, 46, 7);
+          x.fillStyle = body; x.beginPath(); x.roundRect(-26, 2, 52, 12, 4); x.fill(); x.fillStyle = rib; x.fillRect(-4.5, 2, 9, 12);
+          x.strokeStyle = rib; x.lineWidth = 3.4; x.beginPath(); x.moveTo(0, 2); x.bezierCurveTo(-18, -16, -22, 2, -3, 2); x.moveTo(0, 2); x.bezierCurveTo(18, -16, 22, 2, 3, 2); x.stroke(); x.restore();
+        }
+        // ступица со звездой
+        const hg = x.createRadialGradient(cx - 10, cy - 12, 3, cx, cy, 46); hg.addColorStop(0, V("foil-light")); hg.addColorStop(.6, V("foil")); hg.addColorStop(1, V("foil-dark")); x.fillStyle = hg; x.beginPath(); x.arc(cx, cy, 44, 0, TAU); x.fill(); x.strokeStyle = V("midnight"); x.lineWidth = 3; x.stroke();
+        x.fillStyle = V("cranberry"); x.beginPath(); for (let i = 0; i < 10; i++) { const q = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? 11 : 25; x.lineTo(cx + Math.cos(q) * k, cy + Math.sin(q) * k); } x.closePath(); x.fill();
+      };
       (function loop(now) {
         const dt = Math.min(.05, (now - last) / 1000); last = now;
         if (spinning) { a += w * dt; w = Math.max(0, w * Math.exp(-.5 * dt) - .32 * dt); if (w < .03) { spinning = false; w = 0; finish(); } }
+        if (snap) { const k = cl((now - snap.s) / 500); a = snap.f + (snap.t - snap.f) * (1 - Math.pow(1 - k, 3)); if (k >= 1) snap = null; }
         const tk = Math.floor(a / seg); if (tk !== lastTick) { if (spinning || drag) snd("tick"); lastTick = tk; }
         const m = ((a % seg) + seg) % seg, e = m < seg / 2 ? m : m - seg, fl = Math.abs(e) < .13 && (spinning || drag) ? (e / .13) * 30 : 0; flap.style.transform = `translateX(-50%) rotate(${fl}deg)`;
-        if (on(wp)) {
-          x.clearRect(0, 0, S, S); x.save(); x.translate(S / 2, S / 2); x.save(); x.rotate(a); x.drawImage(rc, -S / 2, -S / 2); x.restore();
-          const rg = x.createLinearGradient(-330, -330, 330, 330); rg.addColorStop(0, V("foil-light")); rg.addColorStop(.5, V("foil-dark")); rg.addColorStop(1, V("foil")); x.strokeStyle = rg; x.lineWidth = 32; x.beginPath(); x.arc(0, 0, 314, 0, TAU); x.stroke(); lights(now);
-          const hg = x.createRadialGradient(-12, -14, 4, 0, 0, 62); hg.addColorStop(0, V("foil-light")); hg.addColorStop(.6, V("foil")); hg.addColorStop(1, V("foil-dark")); x.fillStyle = hg; x.beginPath(); x.arc(0, 0, 60, 0, TAU); x.fill(); x.strokeStyle = V("midnight"); x.lineWidth = 4; x.stroke();
-          x.fillStyle = V("cranberry"); x.beginPath(); for (let i = 0; i < 10; i++) { const q = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? 14 : 32; x.lineTo(Math.cos(q) * k, Math.sin(q) * k); } x.closePath(); x.fill(); x.restore();
-        }
+        if (on(wp)) drawFerris(now);
         requestAnimationFrame(loop);
       })(performance.now());
     });
